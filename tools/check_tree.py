@@ -57,6 +57,7 @@ ALLOWED = re.compile(
     r"|^\.git(ignore|attributes)$"
     r"|^\.editorconfig$"
     r"|^\.githooks/(pre-commit|commit-msg)$"
+    r"|^\.github/CODEOWNERS$"
     # One text file, admitted by name rather than by type. tools/no_trace_words.txt is the
     # vocabulary the attribution scan and the commit-message hook both read, and it exists
     # so that neither of them has to spell those words itself. Admitting ".txt" wholesale

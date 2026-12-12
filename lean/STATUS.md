@@ -85,6 +85,43 @@ in the docstring beside it.
 This is worth stating plainly because it is exactly the class of error that compiling does not
 catch. A vacuous theorem builds green. Only reading it finds that.
 
+## Verification beyond compilation
+
+The build proves form. Meaning is a separate question, and it is answered by reading,
+not by a green run. The table below separates what is checked mechanically from what
+has been checked by a person.
+
+**What the CI checks mechanically:**
+
+- Every proof elaborates: the terms have the types they claim, and nothing rests on
+  an unproved step.
+- No `sorry`, `admit`, `sorryAx` or `native_decide` appears in any proof position.
+  Both the pattern and its positive control are tested in the same step, so a silent
+  miss is itself a failure.
+- No Mathlib dependency is declared in `lakefile.toml`, after stripping comments.
+- The toolchain is pinned to a named version in `lean/lean-toolchain`.
+
+**What has been checked by reading:**
+
+- Each theorem statement has been read against the corresponding claim in the paper.
+  One was found to be vacuous (`relE_does_not_imply_disjointness`), and it was
+  corrected. See the known defects section above.
+- The ranking-function argument in `Theorem32.lean` has been read against section 3
+  of the paper and confirmed to follow the same three conditions.
+
+**What remains open for semantic verification:**
+
+- Whether the abstraction from the concrete BLS12-381 curve to the integers used in
+  the proofs is sound for the properties being proved. The development works over
+  abstract ordered types, and the mapping from a specific curve's scalar field to
+  that abstraction has not been formalised.
+- Theorem 3.2's two remaining steps: the language-intersection emptiness argument
+  and Corollary 3.3. Both are stated in the paper but not present in this
+  development.
+- Whether the existentially quantified counterexample in `ZKMC/Gaps.lean` is faithful
+  to the paper's equation, as opposed to being a correct counterexample for a
+  different statement.
+
 ## What would change this file
 
 1. The workflow goes green on a clean checkout. Then this file names the run and the commit, and

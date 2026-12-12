@@ -35,6 +35,17 @@ Not in a file, not in a commit message, not in a trailer. The commit-message hoo
 one and names the line. The word list the hook matches lives in one place on purpose, so
 that a search of this tree for any of those words finds nothing at all.
 
+## Reporting a defect in a proof or a protocol
+
+The most valuable class of defect in this volume is a semantic one: a theorem that
+compiles and proves nothing, a protocol that leaks information it should protect, or a
+pitfall entry that is wrong. See [`SECURITY.md`](SECURITY.md) for the reporting process.
+
+The convention here is to document defects openly rather than quietly remove them. When
+review found a vacuous theorem in `ZKMC/Gaps.lean`, it was corrected and the correction
+was recorded in [`lean/STATUS.md`](lean/STATUS.md) with the reasoning beside it, because
+the class of error matters more than the instance.
+
 ## Every claim carries its evidence
 
 A number is measured, computed or absent, and the text says which. A measured number names

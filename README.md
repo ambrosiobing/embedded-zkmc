@@ -195,6 +195,14 @@ the shape of the edition, one chapter file and four figures for each of the twen
 because a chapter that fails to render leaves no error behind in a Markdown build. It simply
 is not there, and the index that lists it still links to it.
 
+The workflow actions are pinned by commit SHA rather than by mutable tag, because a tag
+can be moved after the fact and a compromised action would have read access to the full
+repository history. Two additional workflows run beside them: Gitleaks scans the
+history for hardcoded secrets, and OpenSSF Scorecard checks dependency pinning, branch
+protection and CI configuration weekly, with results uploaded to the Security tab.
+
+Vulnerability reporting is described in [`SECURITY.md`](SECURITY.md).
+
 Install the hooks once per clone, which is the same check before the commit rather than
 after the push:
 
@@ -214,6 +222,7 @@ after the push:
 | [`SOURCE.md`](SOURCE.md) | the paper this volume is built on, the repositories it grew out of, and what has and has not been checked |
 | [`AUTHORING.md`](AUTHORING.md) | the contract every chapter follows: the conventions, the bench inventory, and the honesty rules |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | the house rules, each one named beside the tool or hook that checks it |
+| [`SECURITY.md`](SECURITY.md) | vulnerability reporting policy and known limitations |
 | `tools/` | the four guards and the hook installer |
 | `.githooks/` | the pre-commit and commit-message hooks, installed per clone |
 
